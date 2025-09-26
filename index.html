@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Conditional Statements Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <h1>Conditional Statements Assignment</h1>
+
+  <div class="container">
+    <div class="section">
+      <h2>1. If Statement (Check Adult)</h2>
+      <input type="number" id="ageInput" placeholder="Enter age">
+      <button onclick="checkAge()">Check Age</button>
+      <div id="ageResult"></div>
+    </div>
+
+    <div class="section">
+      <h2>2. If...Else Statement (Even or Odd)</h2>
+      <input type="number" id="numberInput" placeholder="Enter number">
+      <button onclick="checkNumber()">Check Number</button>
+      <div id="numberResult"></div>
+    </div>
+
+    <div class="section">
+      <h2>3. Nested If Statement (Student Score)</h2>
+      <input type="number" id="scoreInput" placeholder="Enter score">
+      <button onclick="checkScore()">Check Score</button>
+      <div id="scoreResult"></div>
+    </div>
+  </div>
+
+  <script>
+    
+    function checkAge() {
+      let age = parseInt(document.getElementById("ageInput").value);
+      if (!isNaN(age)) {
+        if (age >= 18) {
+          document.getElementById("ageResult").innerHTML = "✅ You are an adult.";
+        } else {
+          document.getElementById("ageResult").innerHTML = "❌ You are not an adult yet.";
+        }
+      } else {
+        document.getElementById("ageResult").innerHTML = "⚠️ Please enter a valid age.";
+      }
+    }
+
+    
+    function checkNumber() {
+      let number = parseInt(document.getElementById("numberInput").value);
+      if (!isNaN(number)) {
+        if (number % 2 === 0) {
+          document.getElementById("numberResult").innerHTML = "🔵 The number is even.";
+        } else {
+          document.getElementById("numberResult").innerHTML = "🟢 The number is odd.";
+        }
+      } else {
+        document.getElementById("numberResult").innerHTML = "⚠️ Please enter a valid number.";
+      }
+    }
+
+    
+    function checkScore() {
+      let score = parseInt(document.getElementById("scoreInput").value);
+      if (!isNaN(score)) {
+        let result = "";
+        if (score >= 90) {
+          result = "🌟 Excellent";
+        } else if (score >= 80) {
+          result = "👍 Good";
+        } else if (score >= 70) {
+          result = "👌 Fair";
+        } else {
+          result = "❌ Failed";
+        }
+        document.getElementById("scoreResult").innerHTML = result;
+      } else {
+        document.getElementById("scoreResult").innerHTML = "⚠️ Please enter a valid score.";
+      }
+    }
+  </script>
+</body>
+</html>
